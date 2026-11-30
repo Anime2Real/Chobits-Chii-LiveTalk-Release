@@ -134,6 +134,6 @@ Windows / macOS 安装包内置自动更新：启动后会自动检查，也可�
 - `Chobits-Chii-Pipecat` — 实时语音管线（私有）
 - `Chobits-Chii-Mascot` — 聊天 + 桌宠客户端（私有）
 - `Chobits-Chii-Live2D` — Live2D 模型与动作（私有）
-- [Chobits-Chii-TTS](https://github.com/Anime2Real/Chobits-Chii-TTS) / [Chobits-Chii-ASR](https://github.com/Anime2Real/Chobits-Chii-ASR) — 语音合成与语音识别服务
+- [Chobits-Chii-TTS](https://github.com/Anime2Real/Chobits-Chii-TTS) / [Chobits-ASR](https://github.com/Anime2Real/Chobits-ASR) — 语音合成与语音识别服务
 - `Chobits-Chii-LLM` — 人格对话服务（私有）
 - `Chobits-Chii-Resource` — 家族共享素材（私有）

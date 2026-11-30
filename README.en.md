@@ -133,6 +133,6 @@ Chobits and Chii are copyright CLAMP and the respective rights holders; this is 
 - `Chobits-Chii-Pipecat` — real-time voice pipeline (private)
 - `Chobits-Chii-Mascot` — chat + desktop mascot client (private)
 - `Chobits-Chii-Live2D` — Live2D models and motions (private)
-- [Chobits-Chii-TTS](https://github.com/Anime2Real/Chobits-Chii-TTS) / [Chobits-Chii-ASR](https://github.com/Anime2Real/Chobits-Chii-ASR) — speech synthesis and speech recognition services
+- [Chobits-Chii-TTS](https://github.com/Anime2Real/Chobits-Chii-TTS) / [Chobits-ASR](https://github.com/Anime2Real/Chobits-ASR) — speech synthesis and speech recognition services
 - `Chobits-Chii-LLM` — persona dialogue service (private)
 - `Chobits-Chii-Resource` — shared family assets (private)

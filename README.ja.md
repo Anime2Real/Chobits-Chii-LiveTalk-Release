@@ -133,6 +133,6 @@ Chobits とちぃ（Chii）の著作権は CLAMP および関連権利者に帰�
 - `Chobits-Chii-Pipecat` — リアルタイム音声パイプライン（非公開）
 - `Chobits-Chii-Mascot` — チャット + デスクトップマスコットクライアント（非公開）
 - `Chobits-Chii-Live2D` — Live2D モデルとモーション（非公開）
-- [Chobits-Chii-TTS](https://github.com/Anime2Real/Chobits-Chii-TTS) / [Chobits-Chii-ASR](https://github.com/Anime2Real/Chobits-Chii-ASR) — 音声合成・音声認識サービス
+- [Chobits-Chii-TTS](https://github.com/Anime2Real/Chobits-Chii-TTS) / [Chobits-ASR](https://github.com/Anime2Real/Chobits-ASR) — 音声合成・音声認識サービス
 - `Chobits-Chii-LLM` — 人格対話サービス（非公開）
 - `Chobits-Chii-Resource` — ファミリー共通のアセット（非公開）
