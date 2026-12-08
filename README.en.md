@@ -135,4 +135,4 @@ Chobits and Chii are copyright CLAMP and the respective rights holders; this is 
 - `Chobits-Chii-Live2D` — Live2D models and motions (private)
 - [Chobits-Chii-TTS](https://github.com/Anime2Real/Chobits-Chii-TTS) / [Chobits-ASR](https://github.com/Anime2Real/Chobits-ASR) — speech synthesis and speech recognition services
 - `Chobits-Chii-LLM` — persona dialogue service (private)
-- `Chobits-Chii-Resource` — shared family assets (private)
+- `Chobits-Resource` — shared family assets (private)
