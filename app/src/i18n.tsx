@@ -44,11 +44,6 @@ const zh = {
     emptyBody: "请稍后刷新，或从 GitHub 下载最新正式版。",
     emptyLink: '打开 Releases ↗',
     download: '下载',
-    cards: [
-      { label: 'macOS', sub: 'DMG · Apple Silicon / Intel' },
-      { label: 'Windows', sub: '10 / 11' },
-      { label: 'Linux', sub: 'DEB' },
-    ],
   },
   install: {
     kicker: 'INSTALL',
@@ -127,11 +122,6 @@ const ja: typeof zh = {
     emptyBody: "再読み込みするか、GitHub から最新版をダウンロードしてください。",
     emptyLink: 'Releases を開く ↗',
     download: 'ダウンロード',
-    cards: [
-      { label: 'macOS', sub: 'DMG · Apple Silicon / Intel' },
-      { label: 'Windows', sub: '10 / 11' },
-      { label: 'Linux', sub: 'DEB' },
-    ],
   },
   install: {
     kicker: 'INSTALL',
@@ -210,11 +200,6 @@ const en: typeof zh = {
     emptyBody: "Refresh the page or get the latest release on GitHub.",
     emptyLink: 'Open Releases ↗',
     download: 'Download',
-    cards: [
-      { label: 'macOS', sub: 'DMG · Apple Silicon / Intel' },
-      { label: 'Windows', sub: '10 / 11' },
-      { label: 'Linux', sub: 'DEB' },
-    ],
   },
   install: {
     kicker: 'INSTALL',

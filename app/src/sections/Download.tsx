@@ -22,39 +22,16 @@ interface ReleaseInfo {
 
 type PlatformKey = 'mac' | 'win' | 'linux'
 
-function classify(name: string): PlatformKey | null {
-  const n = name.toLowerCase()
-  if (n.endsWith('.blockmap') || n.endsWith('.yml') || n.endsWith('.yaml')) return null
-  if (n.endsWith('.dmg')) return 'mac'
-  if (n.endsWith('.exe') || n.endsWith('.msi')) return 'win'
-  if (n.endsWith('.appimage')) return null
-  if (n.endsWith('.deb')) return 'linux'
-  return null
-}
+const platforms: { key: PlatformKey, arch: string, suffix: RegExp, format: string }[] = [
+  { key: 'mac', arch: 'Apple Silicon', suffix: /_(?:mac|darwin)_arm64\.dmg$/, format: 'DMG' },
+  { key: 'mac', arch: 'Intel', suffix: /_(?:mac|darwin)_x64\.dmg$/, format: 'DMG' },
+  { key: 'win', arch: '10 / 11 · x64', suffix: /_win(?:32)?_x64\.exe$/, format: 'EXE' },
+  { key: 'linux', arch: 'x64', suffix: /_linux_amd64\.deb$/, format: 'DEB' },
+  { key: 'linux', arch: 'ARM64', suffix: /_linux_arm64\.deb$/, format: 'DEB' },
+]
 
 function formatSize(bytes: number): string {
   return `${(bytes / 1024 / 1024).toFixed(1)} MB`
-}
-
-function archLabel(name: string, key: PlatformKey): string {
-  if (key === 'win') return ''
-  const n = name.toLowerCase()
-  if (key === 'mac') {
-    if (n.includes('arm64') || n.includes('aarch64') || n.includes('silicon')) return 'Apple Silicon'
-    return 'Intel'
-  }
-  if (n.includes('arm64') || n.includes('aarch64')) return 'ARM64'
-  if (n.includes('x86_64') || n.includes('amd64') || n.includes('x64')) return 'x64'
-  return ''
-}
-
-function shortLabel(name: string): string {
-  const n = name.toLowerCase()
-  if (n.endsWith('.deb')) return 'DEB'
-  if (n.endsWith('.dmg')) return 'DMG'
-  if (n.endsWith('.exe')) return 'EXE'
-  if (n.endsWith('.msi')) return 'MSI'
-  return name
 }
 
 const ICONS: Record<PlatformKey, ReactNode> = {
@@ -96,7 +73,7 @@ export default function Download() {
           const data = await response.json()
           const assets: Asset[] = []
           for (const file of data.assets) {
-            if (!classify(file.name) || !/^[a-zA-Z0-9_.-]+$/.test(file.name)) continue
+            if (!platforms.some(p => p.suffix.test(file.name)) || !/^[a-zA-Z0-9_.-]+$/.test(file.name)) continue
             const github = REPO_URL + "/releases/download/" + data.tag_name + "/" + file.name
             if (file.browser_download_url !== github) continue
             const mirror = "https://download.anime2real.cn/chobits/updates/livetalk/" + file.name
@@ -121,18 +98,14 @@ export default function Download() {
   const fast = { zh: "高速下载", ja: "高速", en: "Fast" }[lang]
   const alternate = { zh: "GitHub 备用下载", ja: "GitHub から入手", en: "Download via GitHub" }[lang]
 
-  const assetsFor = (key: PlatformKey): Asset[] =>
-    (release?.assets.filter((asset) => classify(asset.name) === key) ?? []).sort((a, b) =>
-      `${archLabel(a.name, key)} ${shortLabel(a.name)}`.localeCompare(
-        `${archLabel(b.name, key)} ${shortLabel(b.name)}`
-      )
-    )
-
-  const platforms: PlatformKey[] = ['mac', 'win', 'linux']
+  const cards = platforms.flatMap(platform => {
+    const asset = release?.assets.find(item => platform.suffix.test(item.name))
+    return asset ? [{ ...platform, asset }] : []
+  })
 
   return (
     <section id="download" className="noise bg-[var(--mint)]">
-      <div className="mx-auto max-w-5xl px-4 py-20 md:px-6 md:py-28">
+      <div className="mx-auto max-w-7xl px-4 py-20 md:px-6 md:py-28">
         <Reveal className="text-center">
           <p className="font-display text-sm tracking-[0.3em] text-[var(--ink-soft)]">{t.download.kicker}</p>
           <h2 className="font-display mt-3 text-4xl tracking-wide md:text-6xl">
@@ -146,58 +119,38 @@ export default function Download() {
           ) : null}
         </Reveal>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-3">
-          {platforms.map((key, index) => {
-            const assets = assetsFor(key)
-            const card = t.download.cards[index]
-            return (
-              <Reveal key={key} delay={index * 100}>
-                <div className="card-line hover-lift flex h-full flex-col rounded-[24px] bg-white p-7 text-center">
-                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border-[1.5px] border-[var(--line)] bg-[var(--cream)]">
+        {state === 'loading' && <p className="mt-12 text-center">{t.download.loading}</p>}
+        {state === 'ready' && (
+          <div className={`mx-auto mt-12 grid gap-4 sm:grid-cols-2 md:grid-cols-3 ${
+            cards.length === 5 ? 'lg:grid-cols-5' : 'max-w-6xl lg:grid-cols-4'
+          }`}>
+            {cards.map(({ key, arch, asset, format }, index) => (
+              <Reveal key={asset.name} delay={index * 75}>
+                <div className="card-line hover-lift flex h-full flex-col items-center rounded-[24px] bg-white px-3 py-7 text-center xl:px-5">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl border-[1.5px] border-[var(--line)] bg-[var(--cream)]">
                     {ICONS[key]}
                   </div>
-                  <h3 className="font-display mt-4 text-2xl tracking-wide">{card.label}</h3>
-                  <p className="mt-1 text-sm font-bold text-[var(--ink-soft)]">{card.sub}</p>
-                  <div className="mt-auto flex flex-col gap-2 pt-6">
-                    {state === 'loading' ? (
-                      <span className="btn-pill w-full justify-center opacity-60">{t.download.loading}</span>
-                    ) : state === 'ready' && assets.length > 0 ? (
-                      assets.map((asset) => {
-                        const arch = archLabel(asset.name, key)
-                        const label =
-                          key === 'mac'
-                            ? arch
-                            : arch
-                              ? `${arch} ${shortLabel(asset.name)}`
-                              : shortLabel(asset.name)
-                        return (
-                          <div key={asset.name} className="flex flex-col items-center gap-2">
-                          <a href={asset.url}
-                            aria-label={`${asset.url === asset.github ? "GitHub" : fast} · ${asset.name}`}
-                            className="btn-pill btn-pill--dark w-full justify-center !px-2 !text-[13px]">
-                            ↓ {asset.url === asset.github ? "GitHub" : fast} · {label}
-                          </a>
-                          <div className="text-center text-xs">
-                            {formatSize(asset.size)}
-                            {asset.url !== asset.github && (
-                              <> · <a className="underline underline-offset-2" href={asset.github}
-                                aria-label={`${alternate} · ${asset.name}`}>{alternate}</a></>
-                            )}
-                          </div>
-                        </div>
-                        )
-                      })
-                    ) : (
-                      <a href={RELEASES_URL} className="btn-pill w-full justify-center opacity-70">
-                        {t.download.emptyLink}
-                      </a>
+                  <h3 className="font-display mt-4 text-2xl tracking-wide">
+                    {{ mac: 'macOS', win: 'Windows', linux: 'Linux' }[key]}
+                  </h3>
+                  <p className="mt-1 text-sm font-bold text-[var(--ink-soft)]">{arch}</p>
+                  <a href={asset.url}
+                    aria-label={`${asset.url === asset.github ? 'GitHub' : fast} · ${asset.name}`}
+                    className="btn-pill btn-pill--dark mt-6 w-full justify-center !px-2 !text-[13px]">
+                    ↓ {asset.url === asset.github ? 'GitHub' : fast} · {format}
+                  </a>
+                  <div className="mt-2 text-xs">
+                    {formatSize(asset.size)}
+                    {asset.url !== asset.github && (
+                      <> · <a className="underline underline-offset-2" href={asset.github}
+                        aria-label={`${alternate} · ${asset.name}`}>{alternate}</a></>
                     )}
                   </div>
                 </div>
               </Reveal>
-            )
-          })}
-        </div>
+            ))}
+          </div>
+        )}
 
         {state === 'empty' ? (
           <Reveal delay={200}>
