@@ -9,6 +9,7 @@ const API_URL = `https://api.github.com/repos/${OWNER_REPO}/releases/latest`
 
 interface Asset {
   name: string
+  github: string
   url: string
   size: number
 }
@@ -75,41 +76,50 @@ const ICONS: Record<PlatformKey, ReactNode> = {
 }
 
 export default function Download() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const [release, setRelease] = useState<ReleaseInfo | null>(null)
   const [state, setState] = useState<'loading' | 'ready' | 'empty'>('loading')
 
   useEffect(() => {
     let cancelled = false
-    fetch(API_URL)
-      .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
-      .then((data) => {
+    const local = location.hostname === "anime2real.cn"
+    const manifest = "/livetalk/release.json"
+    const sources = local
+      ? [manifest]
+      : ["https://anime2real.cn" + manifest, API_URL]
+    async function load() {
+      for (const url of sources) {
         if (cancelled) return
-        const assets: Asset[] = (data.assets ?? [])
-          .map((asset: { name: string; browser_download_url: string; size: number }) => ({
-            name: asset.name,
-            url: asset.browser_download_url,
-            size: asset.size,
-          }))
-          .filter((asset: Asset) => classify(asset.name) !== null)
-        if (assets.length === 0) {
-          setState('empty')
+        try {
+          const response = await fetch(url, { signal: AbortSignal.timeout(6000) })
+          if (!response.ok) continue
+          const data = await response.json()
+          const assets: Asset[] = []
+          for (const file of data.assets) {
+            if (!classify(file.name) || !/^[a-zA-Z0-9_.-]+$/.test(file.name)) continue
+            const github = REPO_URL + "/releases/download/" + data.tag_name + "/" + file.name
+            if (file.browser_download_url !== github) continue
+            const mirror = "https://download.anime2real.cn/chobits/updates/livetalk/" + file.name
+            assets.push({ name: file.name, size: file.size, github,
+              url: file.mirror === mirror ? mirror : github })
+          }
+          if (cancelled) return
+          if (!assets.length) continue
+          setRelease({tag: data.tag_name, date: data.published_at.slice(0, 10), assets})
+          setState("ready")
           return
+        } catch {
+          // GitHub Pages can still use the public API during a portal outage.
         }
-        setRelease({
-          tag: data.tag_name ?? '',
-          date: (data.published_at ?? '').slice(0, 10),
-          assets,
-        })
-        setState('ready')
-      })
-      .catch(() => {
-        if (!cancelled) setState('empty')
-      })
-    return () => {
-      cancelled = true
+      }
+      if (!cancelled) setState("empty")
     }
+    void load()
+    return () => { cancelled = true }
   }, [])
+
+  const fast = { zh: "高速下载", ja: "高速", en: "Fast" }[lang]
+  const alternate = { zh: "GitHub 备用下载", ja: "GitHub から入手", en: "Download via GitHub" }[lang]
 
   const assetsFor = (key: PlatformKey): Asset[] =>
     (release?.assets.filter((asset) => classify(asset.name) === key) ?? []).sort((a, b) =>
@@ -161,14 +171,20 @@ export default function Download() {
                               ? `${arch} ${shortLabel(asset.name)}`
                               : shortLabel(asset.name)
                         return (
-                          <a
-                            key={asset.name}
-                            href={asset.url}
-                            className="btn-pill btn-pill--dark w-full justify-center !px-4 text-[13px]"
-                            aria-label={`${t.download.download} ${label} · ${formatSize(asset.size)}`}
-                          >
-                            ↓ {label} · {formatSize(asset.size)}
+                          <div key={asset.name} className="flex flex-col items-center gap-2">
+                          <a href={asset.url}
+                            aria-label={`${asset.url === asset.github ? "GitHub" : fast} · ${asset.name}`}
+                            className="btn-pill btn-pill--dark w-full justify-center !px-2 !text-[13px]">
+                            ↓ {asset.url === asset.github ? "GitHub" : fast} · {label}
                           </a>
+                          <div className="text-center text-xs">
+                            {formatSize(asset.size)}
+                            {asset.url !== asset.github && (
+                              <> · <a className="underline underline-offset-2" href={asset.github}
+                                aria-label={`${alternate} · ${asset.name}`}>{alternate}</a></>
+                            )}
+                          </div>
+                        </div>
                         )
                       })
                     ) : (

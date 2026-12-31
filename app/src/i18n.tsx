@@ -40,8 +40,8 @@ const zh = {
     title: '选择你的平台',
     released: '发布于',
     loading: '正在寻找最新版本…',
-    emptyTitle: '还没有可用的发布包',
-    emptyBody: '可以先去 GitHub Releases 看看最新进展。',
+    emptyTitle: "暂时无法获取下载列表",
+    emptyBody: "请稍后刷新，或从 GitHub 下载最新正式版。",
     emptyLink: '打开 Releases ↗',
     download: '下载',
     cards: [
@@ -123,8 +123,8 @@ const ja: typeof zh = {
     title: 'プラットフォームを選択',
     released: '公開日',
     loading: '最新版を探しています…',
-    emptyTitle: 'まだ配布パッケージがありません',
-    emptyBody: 'GitHub Releases を確認してください。',
+    emptyTitle: "ダウンロード一覧を取得できません",
+    emptyBody: "再読み込みするか、GitHub から最新版をダウンロードしてください。",
     emptyLink: 'Releases を開く ↗',
     download: 'ダウンロード',
     cards: [
@@ -206,8 +206,8 @@ const en: typeof zh = {
     title: 'Choose your platform',
     released: 'Released',
     loading: 'Looking for the latest build…',
-    emptyTitle: 'No release package yet',
-    emptyBody: 'Check GitHub Releases for progress.',
+    emptyTitle: "Could not load downloads",
+    emptyBody: "Refresh the page or get the latest release on GitHub.",
     emptyLink: 'Open Releases ↗',
     download: 'Download',
     cards: [
