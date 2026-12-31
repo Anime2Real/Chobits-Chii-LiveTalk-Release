@@ -54,7 +54,7 @@ This repository is its user-facing release outlet. GitHub Releases hosts the ins
 
 Download the latest version from the landing page (recommended):
 
-**https://anime2real.github.io/Chobits-Chii-LiveTalk-Release/**
+**[anime2real.cn/livetalk](https://anime2real.cn/livetalk/)** · [GitHub Pages](https://anime2real.github.io/Chobits-Chii-LiveTalk-Release/)
 
 The page lists the latest installers for each platform. You can also download directly from [Releases](https://github.com/Anime2Real/Chobits-Chii-LiveTalk-Release/releases):
 

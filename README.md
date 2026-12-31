@@ -54,7 +54,7 @@
 
 发布主页（推荐）：
 
-**https://anime2real.github.io/Chobits-Chii-LiveTalk-Release/**
+**[anime2real.cn/livetalk](https://anime2real.cn/livetalk/)** · [GitHub Pages](https://anime2real.github.io/Chobits-Chii-LiveTalk-Release/)
 
 页面会按平台列出最新安装包，也可以直接访问 [Releases](https://github.com/Anime2Real/Chobits-Chii-LiveTalk-Release/releases)：
 

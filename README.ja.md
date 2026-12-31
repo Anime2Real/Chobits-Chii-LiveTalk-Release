@@ -54,7 +54,7 @@
 
 最新版は配布ページからのダウンロードをおすすめします：
 
-**https://anime2real.github.io/Chobits-Chii-LiveTalk-Release/**
+**[anime2real.cn/livetalk](https://anime2real.cn/livetalk/)** · [GitHub Pages](https://anime2real.github.io/Chobits-Chii-LiveTalk-Release/)
 
 ページではプラットフォーム別に最新のインストーラーを一覧表示します。[Releases](https://github.com/Anime2Real/Chobits-Chii-LiveTalk-Release/releases) から直接ダウンロードすることもできます：
 
